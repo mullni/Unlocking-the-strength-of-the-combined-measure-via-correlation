@@ -1,0 +1,42 @@
+function run_ms_multiple_primes()
+    primes = [43,37,67];
+   
+    fid = fopen('ms_results.tex', 'w');
+   
+    fprintf(fid, '\\documentclass[a4paper,12pt]{article}\n');
+    fprintf(fid, '\\usepackage{geometry}\n');
+    fprintf(fid, '\\geometry{margin=2.5cm}\n');
+    fprintf(fid, '\\begin{document}\n');
+    fprintf(fid, '\\section*{Results for Mauduit--S''ark\\\"ozy (M--S) Construction}\n');
+    fprintf(fid, '\\begin{center}\n');
+    fprintf(fid, '\\begin{tabular}{|c|c|c|c|c|c|}\n');
+    fprintf(fid, '\\hline\n');
+    fprintf(fid, '$p$ & $W(E_N)$ & $C_2(E_N)$ & $Q_2(E_N)$ & $C_3(E_N)$ & $Q_3(E_N)$ \\\\\n');
+    fprintf(fid, '\\hline\n');
+   
+    for i = 1:length(primes)
+        p = primes(i);
+        N = p - 1;
+        E = zeros(1, N);
+       
+        for n = 1:N
+            E(n) = legendre_symbol(n, p);
+        end
+       
+        W = well_distribution(E);
+        C2 = compute_correlation_improved(E);
+        Q2 = Q2_exact_true(E);
+        C3 = compute_correlation_3(E);
+        Q3 = Q3_exact_true(E);
+       
+        fprintf(fid, '%d & %d & %d & %d & %d & %d \\\\\n', p, W, C2, Q2, C3, Q3);
+        fprintf(fid, '\\hline\n');
+    end
+   
+    fprintf(fid, '\\end{tabular}\n');
+    fprintf(fid, '\\end{center}\n');
+    fprintf(fid, '\\end{document}\n');
+   
+    fclose(fid);
+    disp('Elkészült: ms_results.tex az l=3 eredményekkel együtt!');
+end
